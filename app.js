@@ -63,71 +63,54 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
 /* 3 ribbon */
 const FILL='ineos-dune edu-1 rsgt-f3 food-2 hunt-1 travel-1 adl-5 sport-1 darin-8 auto-5 rsgt-p1 food-7 wed-6 darin-1 edu-3 oli-2 auto-8 travel-4 hunt-4 adl-1 darin-10 food-1 booth-2 edu-5'.split(' ');
 const deck=$('.deck'),cards=[];
-{let f=0;for(let i=0;i<31;i++){const k=(i-9)/2,isP=k>=0&&k<7&&k%1===0;cards.push(isP?{p:k,n:PROJECTS[k].card}:{n:FILL[f++%FILL.length]})}
- deck.innerHTML=cards.map(c=>c.p!==undefined?`<button type="button" data-p="${c.p}" aria-label="${PROJECTS[c.p].n[L]}"><img src="img/${c.n}.webp" ${wh(c.n)} alt="" loading="lazy"></button>`
-   :`<button type="button" disabled tabindex="-1" aria-hidden="true"><img src="img/${c.n}.webp" ${wh(c.n)} alt="" loading="lazy"></button>`).join('');
- cards.forEach((c,i)=>{c.e=deck.children[i];c.h=0})}
+{for(let i=0;i<31;i++)cards.push(FILL[i%FILL.length]);
+ deck.innerHTML=cards.map(n=>`<div><img src="img/${n}.webp" ${wh(n)} alt="" loading="lazy"></div>`).join('')}
 const live=[]; /* scenes drawn each frame only while they are on screen */
 const scene=(sel,fn)=>{const s={p:0,on:false};ScrollTrigger.create({trigger:sel,start:'top bottom',end:'bottom top',onToggle:x=>s.on=x.isActive});
   ScrollTrigger.create({trigger:sel,start:'top top',end:'bottom bottom',onUpdate:x=>s.p=x.progress,onRefresh:x=>s.p=x.progress});live.push(()=>s.on&&fn(s.p,root.clientWidth,innerHeight))};
 if(!still){
  scene('.ribbon',(p,W,H)=>{
   const nr=narrow(),cw=nr?Math.min(W*.36,H*.24):Math.min(W*.155,H*.33);deck.style.setProperty('--cw',cw+'px');
-  const gap=cw*.42,run=clamp(p/.6),d=ar?-1:1,time=performance.now()/2600;
-  cards.forEach((c,i)=>{
-   const u=(i-15)*gap+mix(W*.5+18*gap,0,run),ph=u/(W*(nr?.9:.36))+time*.35;
-   let x=u*d,y=Math.sin(ph)*H*.16+H*.07,z=Math.cos(ph*1.1)*cw*.9-80,ry=(-52+18*Math.cos(ph))*d,rz=Math.cos(ph)*13*d,rx=0,s=1;
-   if(c.p!==undefined){const q=ease(clamp((p-.58-c.p*.012)/.2)),k=c.p-3;
-     const sp=nr?W*.115:Math.min(cw*.72,W*.115);
-     x=mix(x,k*sp*d,q);y=mix(y,k*k*(nr?cw*.035:cw*.045)+H*(nr?.02:.09)-c.h*cw*.16,q);z=mix(z,c.p*4+c.h*40,q);ry=mix(ry,0,q);rz=mix(rz,k*(nr?5:5.5)*d*(1-c.h*.6),q);s=mix(1,nr?1:1.22,q)
-   }else{const q=ease(clamp((p-.56-Math.abs(i-15)*.006)/.22));y+=q*H*1.15;rz+=q*40*(i%2?1:-1)}
-   c.e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(3)})`});
- });
- gsap.fromTo('.ribbon h2',{opacity:0,y:30},{opacity:1,y:0,ease:'none',scrollTrigger:{trigger:'.ribbon',start:()=>`top+=${innerHeight*2.6*.62} top`,end:()=>`top+=${innerHeight*2.6*.74} top`,scrub:true}});
+  const gap=cw*.42,d=ar?-1:1,time=performance.now()/2600;
+  cards.forEach((n,i)=>{
+   const u=(i-15)*gap+mix(W*.5+18*gap,-(W*.1+12*gap),p),ph=u/(W*(nr?.9:.36))+time*.35;
+   const x=u*d,y=Math.sin(ph)*H*.16+H*.03,z=Math.cos(ph*1.1)*cw*.9-80,ry=(-52+18*Math.cos(ph))*d,rz=Math.cos(ph)*13*d;
+   deck.children[i].style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`})});
 }
-/* the name tag that follows the cursor */
-const tag=$('.tag'),tx=gsap.quickTo(tag,'x',{duration:.25,ease:'power3'}),ty=gsap.quickTo(tag,'y',{duration:.25,ease:'power3'});
-const named=(e,p)=>{tag.textContent=p.n[L];tag.style.background=p.c;tag.style.opacity=1};
-addEventListener('pointermove',e=>{tx(e.clientX+14);ty(e.clientY+16)},{passive:true});
-cards.filter(c=>c.p!==undefined).forEach(c=>{
- c.e.onpointerenter=e=>{named(e,PROJECTS[c.p]);gsap.to(c,{h:1,duration:.35,ease:'power3.out'})};
- c.e.onpointerleave=()=>{tag.style.opacity=0;gsap.to(c,{h:0,duration:.5,ease:'power3.out'})};
- c.e.onfocus=()=>gsap.to(c,{h:1,duration:.35});c.e.onblur=()=>gsap.to(c,{h:0,duration:.35});
- c.e.onclick=()=>open(c.p)});
 
-/* 4 stage: one blob, seven shapes */
-const SHAPES=[[.92,.74,.96,.8,.95,.72,.9,.84],[.78,.98,.8,.95,.76,.98,.82,.93],[.97,.9,.72,.92,.98,.9,.7,.9],[.7,.93,.98,.93,.7,.93,.98,.93],[.94,.8,.86,.98,.84,.78,.98,.86],[.88,.89,.88,.9,.88,.89,.9,.88],[.98,.7,.98,.7,.98,.7,.98,.7]];
-const blob=$('.blob path'),B={r:[...SHAPES[0]],c:PROJECTS[0].c};
-const drawBlob=()=>{const T=still?0:performance.now()/1000,P=B.r.map((r,i)=>{const a=i*Math.PI/4+.25,q=(r+Math.sin(T*.9+i*1.7)*.014)*495;return[500+Math.cos(a)*q,500+Math.sin(a)*q]}),n=8;
- let d=`M${P[0]}`;for(let i=0;i<n;i++){const a=P[(i+7)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n],k=.185;d+=`C${b[0]+(c[0]-a[0])*k} ${b[1]+(c[1]-a[1])*k} ${c[0]-(e[0]-b[0])*k} ${c[1]-(e[1]-b[1])*k} ${c}`}
- blob.setAttribute('d',d);blob.setAttribute('fill',B.c)};
-$('.list').innerHTML=PROJECTS.map((p,i)=>`<li><button type="button" data-i="${i}" style="--c:${p.c}" aria-label="${p.n[L]}">${p.n[L]}</button></li>`).join('');
-$('.cuts').innerHTML=PROJECTS.map(p=>{const [n,w,x,b]=p.cut,e=p.extra;
- return `<figure>${p.chips.map((c,j)=>`<img class="chip" src="img/${c}.webp" ${wh(c)} alt="" loading="lazy" style="${j?'right:5%;bottom:13%':'left:4%;top:17%'}">`).join('')}<img class="main" src="img/${n}.webp" ${wh(n)} alt="${p.n[L]}" loading="lazy" data-w="${w}" data-b="${b}">${e?`<img class="main fly" src="img/${e[0]}.webp" ${wh(e[0])} alt="" loading="lazy" data-w="${e[1]}" data-x="${e[2]}" data-b="${e[3]}">`:''}</figure>`}).join('');
-const figs=$$('.cuts figure'),lis=$$('.list button');let cur=-1;
-/* sizes are shares of the blob, so a cut-out always sits on its shape */
-const fit=()=>{const S=$('.blob').getBoundingClientRect().width||600,H=innerHeight;$$('.cuts .main').forEach(m=>{const [a,b]=SIZES[m.getAttribute('src').slice(4,-5)];let w=S*m.dataset.w/100;const max=H*(narrow()?.5:.84);if(w*b/a>max)w=max*a/b;
-  m.style.width=w+'px';m.style.height=w*b/a+'px';m.style.marginLeft=-w/2+S*(m.dataset.x||0)/100+'px';m.style.bottom=(m.dataset.b<0?m.dataset.b/100*w*b/a:S*m.dataset.b/100-(narrow()?H*.02:0))+'px'})};
-function pick(i){if(i===cur)return;const old=cur,p=PROJECTS[i],dir=i>old?1:-1;cur=i;
- lis.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-current',j===i)});
- $('.info h3').textContent=p.n[L];$('.info p').textContent=p.s[L];
- if(still||old<0){figs.forEach((f,j)=>f.style.visibility=j===i?'visible':'hidden');B.r=[...SHAPES[i]];B.c=p.c;drawBlob();return}
- gsap.to(B,{c:p.c,duration:.6,overwrite:'auto'});gsap.to(B.r,{endArray:SHAPES[i],duration:1.3,ease:'elastic.out(1,.55)',overwrite:true});
- figs.forEach((f,j)=>{gsap.killTweensOf([f,...f.children]);if(j!==old&&j!==i)gsap.set(f,{visibility:'hidden'})});
- const O=figs[old],N=figs[i];
- gsap.to(O.children,{y:-dir*innerHeight*.9,rotation:-dir*10,duration:.55,stagger:.03,ease:'power3.in',onComplete:()=>{if(cur!==old)gsap.set(O,{visibility:'hidden'})}});
- gsap.set(N,{visibility:'visible'});
- gsap.fromTo(N.children,{y:dir*innerHeight*.95,rotation:dir*14},{y:0,rotation:0,duration:.95,stagger:.06,delay:.18,ease:'back.out(1.25)'});
- gsap.fromTo('.info',{opacity:0,y:14},{opacity:1,y:0,duration:.5,overwrite:true})}
-fit();pick(0);ScrollTrigger.addEventListener('refresh',fit);
-if(still)lis.forEach((b,i)=>b.onclick=()=>pick(i));
-else{const st=ScrollTrigger.create({trigger:'.stage',start:'top top',end:'bottom bottom',onUpdate:s=>pick(Math.min(6,Math.floor(s.progress*7))),onRefresh:s=>pick(Math.min(6,Math.floor(s.progress*7)))});
- lis.forEach((b,i)=>b.onclick=()=>go(st.start+(st.end-st.start)*(i+.5)/7));scene('.stage',drawBlob);
- const mv=gsap.quickTo('.cuts','x',{duration:.9,ease:'power3'});$('.stage').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mv((e.clientX/innerWidth-.5)*-34)})}
-$('.info .pill').onclick=()=>open(cur);
+/* 4 work: an endless slider. The middle card is open, its neighbours wait closed. */
+const ALL=PROJECTS.length-1;
+{const rail=$('.rail'),N=ALL,d=ar?-1:1,S={x:0};
+ rail.innerHTML=PROJECTS.slice(0,N).map((p,i)=>`<button type="button" class="card" data-i="${i}"><span class="pic"><img src="img/${p.card[0]}.webp" ${wh(p.card[0])} style="object-position:${p.card[1]}" alt="" loading="lazy" draggable="false"></span><span class="shut"><i>${p.k[L]}</i><b>${p.n[L]}</b></span><span class="full"><i>${p.k[L]}</i><b>${p.n[L]}</b><span>${p.s[L]}</span><em>${t('View project','شاهد المشروع')}</em></span></button>`).join('');
+ const el=$$('.card',rail);let A,C,G=14,on=-1;
+ const mod=(v,n)=>((v%n)+n)%n;
+ const paint=()=>{const W=rail.clientWidth,half=N/2,front=mod(Math.round(S.x),N);
+  el.forEach((e,i)=>{const k=mod(i-S.x+half,N)-half,b=Math.abs(k),o=clamp(1-b),w=C+(A-C)*o,x=Math.sign(k)*(Math.min(b,1)*((A+C)/2+G)+Math.max(b-1,0)*(C+G));
+   const seen=Math.abs(x)-w/2<W/2+40;e.style.visibility=seen?'visible':'hidden';if(!seen)return;
+   e.style.width=w+'px';e.style.setProperty('--o',o.toFixed(3));e.style.transform=`translateX(${(W/2+x*d-w/2).toFixed(1)}px)`});
+  if(front!==on){on=front;el.forEach((e,i)=>{const y=i===on;e.classList.toggle('on',y);e.tabIndex=y?0:-1;e.setAttribute('aria-label',PROJECTS[i].n[L]+(y?t(', view project','، شاهد المشروع'):''))})}};
+ const size=()=>{const W=rail.clientWidth,nr=narrow();A=nr?Math.min(W*.76,440):clamp(W*.325,380,560);C=nr?Math.min(W*.56,320):clamp(W*.178,200,310);rail.style.setProperty('--a',A+'px');rail.style.setProperty('--c',C+'px');paint()};
+ const slide=(x,dur=.85)=>gsap.to(S,{x,duration:still?0:dur,ease:'power3.out',overwrite:true,onUpdate:paint,onComplete:paint});
+ let goal=0;const step=n=>{goal=Math.round(goal)+n;slide(goal)};
+ $('.prev').onclick=()=>step(-1);$('.fwd').onclick=()=>step(1);
+ $('.prev').setAttribute('aria-label',t('Previous project','المشروع السابق'));$('.fwd').setAttribute('aria-label',t('Next project','المشروع التالي'));
+ $('.prev').textContent=ar?'→':'←';$('.fwd').textContent=ar?'←':'→';
+ rail.onkeydown=e=>{const s=e.key==='ArrowRight'?d:e.key==='ArrowLeft'?-d:0;if(s){e.preventDefault();step(s);el[mod(goal,N)].focus({preventScroll:true})}};
+ let g=null,dragged=false;
+ rail.onpointerdown=e=>{if(e.button)return;dragged=false;g={x:e.clientX,s:S.x,l:e.clientX,t:e.timeStamp,v:0}};
+ rail.addEventListener('pointermove',e=>{if(!g)return;const m=e.clientX-g.x;if(!dragged){if(Math.abs(m)<7)return;dragged=true;gsap.killTweensOf(S);g.s=S.x;g.x=e.clientX;rail.setPointerCapture(e.pointerId);rail.classList.add('drag');return}
+  g.v=mix(g.v,(e.clientX-g.l)/Math.max(1,e.timeStamp-g.t),.4);g.l=e.clientX;g.t=e.timeStamp;S.x=g.s-m*d/((A+C)/2+G);paint()});
+ const drop=()=>{if(!g)return;if(dragged){const throwIt=-g.v*d*190/((A+C)/2+G);goal=Math.round(S.x+clamp(throwIt,-2,2));slide(goal,.7)}g=null;rail.classList.remove('drag')};
+ rail.onpointerup=rail.onpointercancel=drop;
+ rail.addEventListener('click',e=>{if(dragged){dragged=false;return}const c=e.target.closest('.card');if(!c)return;const i=+c.dataset.i;
+  if(i===mod(goal,N))open(i);else step(mod(i-goal+N/2,N)-N/2|0)});
+ rail.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2){e.preventDefault();e.stopPropagation();if(!rail.w){rail.w=1;step(Math.sign(e.deltaX)*d);setTimeout(()=>rail.w=0,420)}}},{passive:false});
+ size();ScrollTrigger.addEventListener('refresh',size);addEventListener('resize',size);
+ if(!still){gsap.from('.work .head>*',{y:40,opacity:0,duration:.9,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.work',start:'top 65%'}});
+  S.x=-2.4;goal=0;paint();ScrollTrigger.create({trigger:rail,start:'top 82%',once:true,onEnter:()=>slide(0,1.5)})}}
 
 /* 5 helix: posts pass behind and in front of the headline */
-const spin=$('.spin'),HX=PROJECTS[6].img.slice(0,30);
+const spin=$('.spin'),HX=PROJECTS[ALL].img.slice(0,30);
 if(!still){spin.insertAdjacentHTML('beforeend',HX.map((n,i)=>`<button type="button" tabindex="-1" data-v="${i}" aria-label="${t('Post','منشور')} ${i+1}"><img src="img/${n}.webp" ${wh(n)} alt="" loading="lazy"></button>`).join(''));
  const hs=$$('button',spin);
  scene('.helix',(p,W,H)=>{const nr=narrow(),pw=nr?Math.min(W*.27,H*.17):Math.min(W*.115,H*.25),R=nr?W*.42:Math.min(W*.36,H*.72),st=H*(nr?.075:.095),time=performance.now()/14000;spin.style.setProperty('--pw',pw+'px');
@@ -135,40 +118,21 @@ if(!still){spin.insertAdjacentHTML('beforeend',HX.map((n,i)=>`<button type="butt
    let ry=a*180/Math.PI%360;if(zc<0)ry+=180;
    e.style.transform=`translate3d(${(Math.sin(a)*R).toFixed(1)}px,${(y+Math.sin(a)*24).toFixed(1)}px,${(zc*R*.8).toFixed(1)}px) rotateY(${(ry*1).toFixed(1)}deg) rotateZ(-5deg)`})});
  hs.forEach((b,i)=>{b.onclick=()=>zoom(HX,i)})}
-$('#posts').onclick=()=>open(6);
+$('#posts').onclick=()=>open(ALL);
 
-/* logos: real weight, drag and throw */
-{const box=$('.pit .box');box.innerHTML=LOGOS.map((n,i)=>`<div><img ${wh('c-'+n)} src="img/c-${n}.webp" alt="${esc(LOGO_ALT[i])}" draggable="false"></div>`).join('');
- const el=$$('div',box);let eng,bodies=[],walls=[],run=false,W,H;
- const build=()=>{const M=Matter;W=box.clientWidth;H=box.clientHeight;const k=clamp(Math.sqrt(W*H/900000),.52,1.12);
-  if(eng)M.Composite.clear(eng.world);eng=M.Engine.create();eng.gravity.y=1;
-  bodies=el.map((e,i)=>{const [a,b]=SIZES['c-'+LOGOS[i]],r=a/b,ih=(r<1.4?82:r>3.6?34:50)*k,iw=ih*r,w=iw+(r<1.4?ih*.95:56*k),h=r<1.4?w:ih+44*k;
-   e.style.width=w+'px';e.style.height=h+'px';e.firstChild.style.width=iw+'px';e.firstChild.style.height=ih+'px';
-   const o={restitution:.32,friction:.35,frictionAir:.012,density:.001};
-   const c=M.Bodies.rectangle(W*(.12+.76*((i*.618)%1)),-120-i*85*k,w,h,{...o,chamfer:{radius:Math.min(w,h)/2-1}});M.Body.setAngle(c,((i*37)%60-30)/100);c.W=w;c.H=h;return c});
-  const w={isStatic:true};walls=[M.Bodies.rectangle(W/2,H+50,W*3,100,w),M.Bodies.rectangle(-50,-1500,100,H*2+6000,w),M.Bodies.rectangle(W+50,-1500,100,H*2+6000,w)];
-  M.Composite.add(eng.world,[...bodies,...walls])};
- const tick=()=>{if(!run)return;Matter.Engine.update(eng,1000/60);bodies.forEach((b,i)=>{if(b.position.y>H+200){Matter.Body.setPosition(b,{x:W/2,y:-100});Matter.Body.setVelocity(b,{x:0,y:0})}
-   el[i].style.transform=`translate(${b.position.x-b.W/2}px,${b.position.y-b.H/2}px) rotate(${b.angle}rad)`})};
- if(still||!window.Matter)$('.pit h2').textContent=t('Brands and teams I have worked with.','علامات وفرق عملت معها.'),box.classList.add('flat'),el.forEach((e,i)=>{const [a,b]=SIZES['c-'+LOGOS[i]],h=a/b<1.4?72:36;e.style.padding='16px 26px';e.firstChild.style.cssText=`height:${h}px;width:${h*a/b}px`});
- else{build();el.forEach(e=>e.style.transform='translate(0,-900px)');let lw=innerWidth;
-  gsap.ticker.add(tick);ScrollTrigger.create({trigger:box,start:'top 75%',end:'bottom top',onToggle:s=>run=s.isActive});
-  addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;build()}});
-  let c=null;const at=e=>{const r=box.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-  el.forEach((e,i)=>{e.onpointerdown=v=>{const p=at(v),b=bodies[i];e.setPointerCapture(v.pointerId);c=Matter.Constraint.create({pointA:p,bodyB:b,pointB:{x:p.x-b.position.x,y:p.y-b.position.y},stiffness:.12,damping:.1,length:0});Matter.Composite.add(eng.world,c)};
-   e.onpointermove=v=>{if(c)c.pointA=at(v)};
-   e.onpointerup=e.onpointercancel=()=>{if(c){Matter.Composite.remove(eng.world,c);c=null}}})}}
+/* clients: every logo gets the same optical area inside an even, ruled wall */
+$('.clients ul').innerHTML=LOGOS.map((n,i)=>{const [a,b]=SIZES['c-'+n],r=a/b,h=Math.min(1.12,1/Math.sqrt(r)*1.02);return`<li><img src="img/c-${n}.webp" ${wh('c-'+n)} alt="${esc(LOGO_ALT[i])}" loading="lazy" style="--w:${(h*r).toFixed(3)}"></li>`}).join('');
+if(!still)gsap.from('.clients li img',{opacity:0,y:16,duration:.7,stagger:{each:.03,from:'start'},ease:'power2.out',clearProps:'opacity,transform',scrollTrigger:{trigger:'.clients ul',start:'top 80%'}});
 
 /* project sheet and picture viewer */
 const sheet=$('#sheet'),view=$('#view'),big=$('#view>img');let group=[],at=0,now=0;
-function open(i){now=i;const p=PROJECTS[i],nx=PROJECTS[(i+1)%7],c=innerWidth<600?1:innerWidth<1100?2:3,k=i===6?(innerWidth<600?2:4):c;
+function open(i){now=i;const p=PROJECTS[i],nx=PROJECTS[(i+1)%ALL],c=innerWidth<600?1:innerWidth<1100?2:3,k=i===ALL?(innerWidth<600?2:4):c;
  const cols=Array.from({length:k},()=>({h:0,a:[]}));p.img.forEach((n,j)=>{const m=cols.reduce((a,b)=>b.h<a.h-.01?b:a);m.a.push(j);m.h+=SIZES[n][1]/SIZES[n][0]});
- sheet.style.setProperty('--c',p.c);
  $('.in',sheet).innerHTML=`<h2 id="st">${p.n[L]}</h2><div class="lead"><b>${esc(p.who[L])}</b><p>${p.p[L]}</p></div><div class="cols">${cols.map(c=>`<div>${c.a.map(j=>`<button type="button" data-z="${j}"><img src="img/${p.img[j]}.webp" ${wh(p.img[j])} alt="${p.n[L]} ${j+1}" loading="lazy"></button>`).join('')}</div>`).join('')}</div><button type="button" class="next"><span>${t('Next: ','التالي: ')}${nx.n[L]}</span><span aria-hidden="true">${ar?'←':'→'}</span></button>`;
- tag.style.opacity=0;if(!sheet.open){sheet.showModal();lenis&&lenis.stop();root.style.overflow='hidden';if(!still)gsap.fromTo(sheet,{clipPath:'circle(0% at 50% 60%)'},{clipPath:'circle(120% at 50% 60%)',duration:.8,ease:'power3.inOut',clearProps:'clipPath'})}
+ if(!sheet.open){sheet.showModal();lenis&&lenis.stop();root.style.overflow='hidden';if(!still)gsap.fromTo(sheet,{clipPath:'circle(0% at 50% 60%)'},{clipPath:'circle(120% at 50% 60%)',duration:.8,ease:'power3.inOut',clearProps:'clipPath'})}
  sheet.scrollTop=0;if(!still)gsap.from('#sheet h2,.lead,.cols',{y:50,opacity:0,duration:.7,stagger:.07,delay:.25,ease:'power3.out'})}
 sheet.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
-sheet.onclick=e=>{const z=e.target.closest('[data-z]');if(z)zoom(PROJECTS[now].img,+z.dataset.z);else if(e.target.closest('.next'))open((now+1)%7);else if(e.target.closest('.x'))sheet.close()};
+sheet.onclick=e=>{const z=e.target.closest('[data-z]');if(z)zoom(PROJECTS[now].img,+z.dataset.z);else if(e.target.closest('.next'))open((now+1)%ALL);else if(e.target.closest('.x'))sheet.close()};
 const free=()=>{if(!sheet.open&&!view.open){root.style.overflow='';lenis&&lenis.start()}};sheet.onclose=free;view.onclose=free;
 const put=i=>{at=(i+group.length)%group.length;const n=group[at];big.width=SIZES[n][0];big.height=SIZES[n][1];big.src=`img/${n}.webp`;big.alt=`${at+1} / ${group.length}`};
 function zoom(g,i){group=g;put(i);view.showModal();lenis&&lenis.stop();root.style.overflow='hidden'}
