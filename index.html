@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ahmed Kadry, take a seat</title>
+<meta name="claude:search" content="Portfolio website of Ahmed Kadry, a senior graphic designer and AI visualiser in Jeddah. On a white page he walks in, sits down and his name signs itself; then project cards ride a 3D ribbon, colour blobs carry each project, and social posts spin in a helix. English and Arabic.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Senior graphic designer and AI visualiser in Jeddah. Key visuals, AI-assisted production, exhibitions and social content for Saudi and Gulf brands.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%231b2cff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>
+// Arabic is chosen by #ar in the address or by the last choice on this device.
+{let l=null;try{l=localStorage.getItem('lang')}catch(e){}
+if(location.hash==='#ar')l='ar';if(location.hash==='#en')l='en';
+if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="me" href="#top" data-ar="أحمد قدري">Ahmed Kadry</a>
+  <nav>
+    <a href="#work" data-ar="الأعمال">Work</a>
+    <a href="#about" data-ar="عنّي">About</a>
+    <a href="#contact" data-ar="تواصل">Contact</a>
+    <button id="lang" type="button" lang="ar">العربية</button>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="frame"><video id="walk" src="media/walk.mp4" poster="media/start.webp" muted playsinline preload="auto" aria-label="Ahmed Kadry walks in and sits on a black stool"></video><img class="seat" src="media/end.webp" alt=""><img class="front" src="media/front.webp" alt=""></div>
+  <h1><span class="sr" data-ar="أحمد قدري">Ahmed Kadry</span><span class="sign" data-sign="hero"></span></h1>
+  <div class="data">
+    <p class="role" data-ar="مصمم جرافيك أول وفنان بصري بالذكاء الاصطناعي">Senior graphic designer and AI visualiser</p>
+    <dl>
+      <div><dt data-ar="أعمل من">Based in</dt><dd data-ar="جدة، السعودية">Jeddah, Saudi Arabia</dd></div>
+      <div><dt data-ar="الخبرة">Experience</dt><dd data-ar="أكثر من 11 سنة">11+ years</dd></div>
+      <div><dt data-ar="الآن">Right now</dt><dd data-ar="متاح للعمل الحر">Available for freelance</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="quote">
+  <blockquote data-ar="أبدأ كل مشروع بسؤال واحد: ما الذي سيتذكره الناس؟">I start every project with one question: what should people remember?</blockquote>
+  <div class="sign" data-sign="quote"></div>
+  <svg class="trail" aria-hidden="true"><path fill="none"/></svg>
+</section>
+
+<section class="ribbon" id="cards">
+  <div class="pin">
+    <h2 data-ar="سبعة مشاريع. اختر واحدًا.">Seven projects. Pick a card.</h2>
+    <div class="deck"></div>
+  </div>
+</section>
+
+<section class="stage" id="work">
+  <div class="pin">
+    <div class="show">
+      <svg class="blob" viewBox="0 0 1000 1000" aria-hidden="true"><path/></svg>
+      <div class="cuts"></div>
+    </div>
+    <div class="side">
+      <h2 class="sr" data-ar="المشاريع">Projects</h2>
+      <ol class="list"></ol>
+      <div class="info" aria-live="polite"><h3></h3><p></p><button type="button" class="pill" data-ar="افتح المشروع">Open project</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="helix" id="social">
+  <div class="pin">
+    <div class="spin"><h2 data-ar="39 منشورًا في خمسة قطاعات">39 posts, five sectors</h2></div>
+    <button type="button" class="pill" id="posts" data-ar="شاهدها كلها">See them all</button>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 data-ar="أجمع بين التصميم والتفكير الإبداعي والذكاء الاصطناعي.">I combine design, creative thinking and AI.</h2>
+  <p data-ar="أكثر من 11 سنة من العمل مع علامات في السيارات والتعليم والرياضة والأغذية والسياحة والخدمات اللوجستية. يحركني الفضول والوضوح، والتفاصيل الصغيرة التي تجعل العمل الجيد أفضل. أعمل بالعربية والإنجليزية من جدة.">11+ years working with brands in automotive, education, sports, food, travel and logistics. I’m driven by curiosity, clarity and the small details that make good work better. I work in Arabic and English from Jeddah.</p>
+  <ul>
+    <li style="--c:#ff6a1a"><b data-ar="الصور الرئيسية والحملات">Key visuals and campaigns</b><span data-ar="مطبوعات، إعلانات خارجية ورقمية">Print, OOH, DOOH</span></li>
+    <li style="--c:#a996ff"><b data-ar="الإنتاج بمساعدة الذكاء الاصطناعي">AI-assisted production</b><span data-ar="صور، فيديو، تركيب">Image, video, compositing</span></li>
+    <li style="--c:#ff7db8"><b data-ar="المحتوى الرقمي والاجتماعي">Social and digital content</b><span data-ar="حملات، ريلز، أنظمة محتوى">Campaigns, reels, content systems</span></li>
+    <li style="--c:#4db5ff"><b data-ar="المعارض والفعاليات">Exhibitions and events</b><span data-ar="أجنحة، مساحات، تفعيلات">Booths, spaces, activations</span></li>
+    <li style="--c:#ffc42e"><b data-ar="السرد البصري">Visual storytelling</b><span data-ar="أفكار، تصوير، ستوري بورد">Concepts, shoots, storyboards</span></li>
+  </ul>
+</section>
+
+<section class="pit">
+  <h2 data-ar="علامات وفرق عملت معها. حرّكها كما تشاء.">Brands and teams I have worked with. Go on, throw them around.</h2>
+  <div class="box"></div>
+</section>
+
+<section class="end" id="contact">
+  <img src="media/stool.webp" alt="The empty black stool" loading="lazy">
+  <div>
+    <h2 data-ar="المقعد لك.">The seat is yours.</h2>
+    <p data-ar="احكِ لي عن مشروعك.">Tell me about your project.</p>
+    <a class="mail" href="mailto:ahmkadry9@gmail.com" dir="ltr">ahmkadry9@gmail.com</a>
+    <a class="pill" href="https://www.behance.net/ahmedk9" target="_blank" rel="noopener">Behance</a>
+  </div>
+</section>
+</main>
+
+<div class="tag" aria-hidden="true"></div>
+<dialog id="sheet" aria-labelledby="st"><div class="bar"><button type="button" class="pill x" data-ar="إغلاق">Close</button></div><div class="in"></div></dialog>
+<dialog id="view" aria-label="Image viewer"><img alt=""><button class="pill x" type="button" data-ar="إغلاق">Close</button><button class="pv" type="button" aria-label="Previous">←</button><button class="nx" type="button" aria-label="Next">→</button></dialog>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/matter.min.js"></script>
+<script src="sizes.js"></script>
+<script src="signature.js"></script>
+<script src="projects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

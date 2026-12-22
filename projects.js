@@ -1,0 +1,45 @@
+/* All project content lives here. Each text is [English, Arabic]. */
+const seq=(k,n)=>Array.from({length:n},(_,i)=>`${k}-${i+1}`);
+const POSTS={auto:[9,['Automotive','سيارات']],edu:[7,['Education','تعليم']],sport:[7,['Sports','رياضة']],food:[8,['Food','أغذية']],travel:[8,['Travel','سياحة']]};
+const PROJECTS=[
+ {id:'ineos',c:'#ff6a1a',card:'auto-2',n:['INEOS Grenadier','INEOS Grenadier'],k:['Campaign','حملة'],
+  who:['Saudi Falcons & Hunting Exhibition','معرض الصقور والصيد السعودي الدولي'],
+  s:['A key visual that puts the car inside Saudi hunting culture.','صورة رئيسية تضع السيارة داخل ثقافة القنص السعودية.'],
+  p:['The Grenadier belongs inside Saudi hunting culture, so that is where it was placed: the falcon, the open land and the journey itself. One visual language carried from outdoor to print to social.','وضعنا الجرينادير في مكانها الطبيعي داخل ثقافة القنص السعودية: الصقر، والأرض المفتوحة، والرحلة نفسها. لغة بصرية واحدة امتدت من الإعلانات الخارجية إلى المطبوعات والتواصل الاجتماعي.'],
+  cut:['kv-car',86,0,13],extra:['kv-falcon',44,-17,51],chips:['ineos-dune','hunt-4'],
+  img:['ineos-kv','ineos-stage','ineos-hunt','ineos-dune','ineos-kv2','ineos-booth','ineos-red',...seq('hunt',6)]},
+ {id:'rsgt',c:'#4db5ff',card:'booth-4',n:['Red Sea Gateway Terminal','محطة بوابة البحر الأحمر'],k:['Booth and campaign','جناح وحملة'],
+  who:['Saudi Maritime & Logistics Congress 2026, Jeddah Superdome','المؤتمر السعودي البحري واللوجستي 2026، جدة سوبردوم'],
+  s:['The campaign’s arc became the gateway of a 12×8 m booth.','قوس الحملة أصبح بوابة لجناح بمساحة 12×8 أمتار.'],
+  p:['An open 12×8 m booth that walks visitors through the terminal’s world: immersive screens, interactive stations, and areas for media, meetings and VIPs, without breaking the flow.','جناح مفتوح بمساحة 12×8 أمتار يعرّف الزائر بعالم المحطة: شاشات غامرة، ومحطات تفاعلية، ومساحات للإعلام والاجتماعات وكبار الضيوف، من دون أن تنقطع الحركة.'],
+  cut:['cut-visitor',38,0,-22],chips:['booth-2','rsgt-p1'],
+  img:['rsgt-wide',...seq('booth',8),'rsgt-p1','rsgt-p2','rsgt-p3','rsgt-f1','rsgt-f2','rsgt-f3','rsgt-f4','rsgt-f5','rsgt-f6']},
+ {id:'abudawood',c:'#ffc42e',card:'adl-3',n:['Abudawood Logistics','أبوداود للخدمات اللوجستية'],k:['AI film','فيلم بالذكاء الاصطناعي'],
+  who:['Saudi National Day','اليوم الوطني السعودي'],
+  s:['National Day as a short film about what gets passed on.','اليوم الوطني في فيلم قصير عمّا تتناقله الأجيال.'],
+  p:['Saudi National Day as a cinematic story, connecting heritage, progress and national ambition.','اليوم الوطني السعودي في قصة سينمائية تربط الإرث بالتقدم والطموح.'],
+  cut:['cut-adl',74,0,-3],chips:['adl-2','adl-5'],img:seq('adl',8)},
+ {id:'olistic',c:'#a996ff',card:'oli-6',n:['Olistic','أوليستيك'],k:['AI film','فيلم بالذكاء الاصطناعي'],
+  who:['Saudi National Day','اليوم الوطني السعودي'],
+  s:['A forklift, a warehouse, and a National Day story.','رافعة ومستودع وقصة لليوم الوطني.'],
+  p:['A familiar logistics operation turned into a Saudi National Day story, without leaving the warehouse.','عملية لوجستية يومية تحولت إلى قصة لليوم الوطني السعودي، من دون الخروج من المستودع.'],
+  cut:['cut-oli',88,0,14],chips:['oli-6','oli-4'],img:seq('oli',6)},
+ {id:'darin',c:'#17c3b2',card:'darin-4',n:['Darin and Tarout','دارين وتاروت'],k:['Storyboard','ستوري بورد'],
+  who:['Saudi National Day storyboard','ستوري بورد اليوم الوطني السعودي'],
+  s:['The island told through its fort, its sea and its people.','الجزيرة كما ترويها قلعتها وبحرها وأهلها.'],
+  p:['A Saudi National Day storyboard for the island of Darin and Tarout, frame by frame: the fort, the sea, the palms and the people who live from them.','ستوري بورد لليوم الوطني السعودي عن جزيرة دارين وتاروت، لقطة بلقطة: القلعة، والبحر، والنخيل، والناس الذين يعيشون منها.'],
+  cut:['cut-dhow',90,0,12],chips:['darin-1','darin-10'],img:seq('darin',12)},
+ {id:'environment',c:'#c3f03c',card:'wed-3',n:['World Environment Day','اليوم العالمي للبيئة'],k:['Event identity','هوية فعالية'],
+  who:['Abudawood Logistics','أبوداود للخدمات اللوجستية'],
+  s:['“We are responsible”, one idea built into a whole event.','«احنا قد المسؤولية»، فكرة واحدة صارت فعالية كاملة.'],
+  p:['A full event identity from one idea: invitations, presentations, signage, installations and photo moments.','هوية فعالية كاملة من فكرة واحدة: دعوات، وعروض، ولوحات إرشادية، ومجسمات، ونقاط تصوير.'],
+  cut:['cut-wed',38,0,7],chips:['wed-6','wed-1'],img:seq('wed',6)},
+ {id:'posts',c:'#ff7db8',card:'sport-2',n:['Social content','التواصل الاجتماعي'],k:['39 posts','39 منشورًا'],
+  who:['Automotive, education, sports, food and travel','سيارات، وتعليم، ورياضة، وأغذية، وسياحة'],
+  s:['Five sectors, each with its own voice.','خمسة قطاعات، لكل منها صوته.'],
+  p:['Everyday content for brands in five sectors, in Arabic and English.','محتوى يومي لعلامات في خمسة قطاعات، بالعربية والإنجليزية.'],
+  cut:['cut-social',58,0,7],chips:['food-7','edu-3'],
+  img:Array.from({length:9},(_,i)=>Object.entries(POSTS).filter(([,v])=>i<v[0]).map(([k])=>`${k}-${i+1}`)).flat()}
+];
+const LOGOS='bloom ahly mohre ineos aljomaih kingdom saudire enbd abudawood chevrolet gac nestle sport360 rsgt sage gmc riyadh rcmc makkiyoon darin ntdp cadillac olistic kapsarc'.split(' ');
+const LOGO_ALT='Bloom Schools,Al Ahly,UAE Ministry of Human Resources & Emiratisation,INEOS,Aljomaih Automotive,Kingdom University,Saudi Re,Emirates NBD,Abudawood Logistics,Chevrolet,GAC,Nestlé,Sport 360,Red Sea Gateway Terminal,SAGE,GMC,Riyadh Schools,Royal Commission for Makkah City and Holy Sites,Makkiyoon,Darin and Tarout Foundation,NTDP,Cadillac,Olistic,KAPSARC'.split(',');
