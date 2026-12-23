@@ -7,6 +7,11 @@ const PROJECTS=[
   s:['A key visual that puts the car inside Saudi hunting culture.','صورة رئيسية تضع السيارة داخل ثقافة القنص السعودية.'],
   p:['The Grenadier belongs inside Saudi hunting culture, so that is where it was placed: the falcon, the open land and the journey itself. One visual language carried from outdoor to print to social.','وضعنا الجرينادير في مكانها الطبيعي داخل ثقافة القنص السعودية: الصقر، والأرض المفتوحة، والرحلة نفسها. لغة بصرية واحدة امتدت من الإعلانات الخارجية إلى المطبوعات والتواصل الاجتماعي.'],
   img:['ineos-kv','ineos-stage','ineos-hunt','ineos-dune','ineos-kv2','ineos-booth','ineos-red',...seq('hunt',6)]},
+ {id:'gac',card:['gac-7','50% 62%'],n:['GAC Empow Sport','GAC إمباو سبورت'],k:['Launch event','حفل إطلاق'],
+  who:['GAC and Aljomaih Automotive','GAC والجميح للسيارات'],
+  s:['Launch night for the new Empow Sport.','ليلة إطلاق إمباو سبورت الجديدة.'],
+  p:['Event design for the launch of the new Empow Sport, from the entrance to the reveal, followed by GAC’s social posts through the year.','تصميم فعالية إطلاق إمباو سبورت الجديدة، من المدخل حتى لحظة الكشف، ثم منشورات GAC على مدار السنة.'],
+  sets:[[['The launch','الإطلاق'],['gac-7','gac-1','gac-3','gac-4','gac-2','gac-8','gac-6','gac-5','gac-9']],[['Social posts','منشورات'],['gac-p1','gac-colours','gac-p2','gac-p3']]]},
  {id:'rsgt',card:['booth-2','50% 50%'],n:['Red Sea Gateway Terminal','محطة بوابة البحر الأحمر'],k:['Booth and campaign','جناح وحملة'],
   who:['Saudi Maritime & Logistics Congress 2026, Jeddah Superdome','المؤتمر السعودي البحري واللوجستي 2026، جدة سوبردوم'],
   s:['The campaign’s arc became the gateway of a 12×8 m booth.','قوس الحملة أصبح بوابة لجناح بمساحة 12×8 أمتار.'],
@@ -17,6 +22,11 @@ const PROJECTS=[
   s:['Match days, players and big moments.','أيام المباريات واللاعبون واللحظات الكبيرة.'],
   p:['Match-day posts, player features and gaming visuals, made for fans who scroll fast.','منشورات أيام المباريات، وصور اللاعبين، وتصاميم الألعاب، لجمهور يتصفح بسرعة.'],
   img:seq('sport',POSTS.sport)},
+ {id:'aac',card:['aac-1','50% 24%'],n:['Aljomaih Blue Tag','بلوتاغ الجميح'],k:['Campaign','حملة'],
+  who:['Aljomaih Automotive, GMC and Chevrolet','الجميح للسيارات، جي إم سي وشفروليه'],
+  s:['The year’s strongest offers, hung on one big tag.','أقوى عروض العام معلقة على بطاقة واحدة.'],
+  p:['Blue Tag 2026 gives GMC and Chevrolet one shared scene: the showroom, the line-up and a tag you can’t miss. Alongside it, a nostalgic post for Aljomaih’s 100 years in the region.','بلوتاغ 2026 يجمع جي إم سي وشفروليه في مشهد واحد: المعرض، وصف السيارات، وبطاقة لا تخطئها العين. ومعه منشور من ذاكرة الثمانينات بمناسبة 100 عام للجميح في المنطقة.'],
+  sets:[[['Blue Tag 2026','بلوتاغ 2026'],['aac-1','aac-2']],[['100 years in the region','100 عام في المنطقة'],['aac-3']]]},
  {id:'abudawood',card:['adl-3','62% 40%'],n:['Abudawood Logistics','أبوداود للخدمات اللوجستية'],k:['AI film','فيلم بالذكاء الاصطناعي'],
   who:['Saudi National Day','اليوم الوطني السعودي'],
   s:['National Day as a short film about what gets passed on.','اليوم الوطني في فيلم قصير عمّا تتناقله الأجيال.'],
@@ -37,11 +47,12 @@ const PROJECTS=[
   s:['Off-road stories told one post at a time.','حكايات الطرق الوعرة، منشورًا بعد منشور.'],
   p:['Posts that keep the car where it belongs: on rock, on sand and on the road out of the city.','منشورات تضع السيارة في مكانها الطبيعي: على الصخر، وفي الرمال، وعلى الطريق خارج المدينة.'],
   img:seq('auto',POSTS.auto)},
- {id:'darin',card:['darin-4','50% 46%'],n:['Darin and Tarout','دارين وتاروت'],k:['Storyboard','ستوري بورد'],
-  who:['Saudi National Day storyboard','ستوري بورد اليوم الوطني السعودي'],
-  s:['The island told through its fort, its sea and its people.','الجزيرة كما ترويها قلعتها وبحرها وأهلها.'],
-  p:['A Saudi National Day storyboard for the island of Darin and Tarout, frame by frame: the fort, the sea, the palms and the people who live from them.','ستوري بورد لليوم الوطني السعودي عن جزيرة دارين وتاروت، لقطة بلقطة: القلعة، والبحر، والنخيل، والناس الذين يعيشون منها.'],
-  img:seq('darin',12)},
+ {id:'darin',card:['darin-film','50% 50%'],n:['Darin and Tarout','دارين وتاروت'],k:['Brand film','فيلم هوية'],
+  who:['Darin and Tarout Island Development Foundation','مؤسسة تطوير جزيرة دارين وتاروت'],
+  s:['A film that finds the island’s new identity in its own walls, boats and palms.','فيلم يجد هوية الجزيرة الجديدة في جدرانها ومراكبها ونخيلها.'],
+  p:['The film that introduced the island’s new identity. Every line of the mark is traced from something real: a fort wall, a boat, a palm, two swords. Two vertical stories carried it on social.','الفيلم الذي قدّم هوية الجزيرة الجديدة. كل خط في الشعار مأخوذ من شيء حقيقي: جدار قلعة، ومركب، ونخلة، وسيفان. ورافقته قصتان عموديتان للتواصل الاجتماعي.'],
+  film:'darin-film',
+  sets:[[['Social stories','قصص للتواصل الاجتماعي'],['darin-s1','darin-s2']],[['National Day storyboard','ستوري بورد اليوم الوطني'],seq('darin',12)]]},
  {id:'edu',card:['edu-6','40% 40%'],n:['Education content','محتوى التعليم'],k:['Social','تواصل اجتماعي'],
   who:['Social media content','محتوى التواصل الاجتماعي'],
   s:['School campaigns that speak to parents.','حملات مدرسية تخاطب أولياء الأمور.'],
@@ -61,7 +72,9 @@ const PROJECTS=[
  {id:'posts',n:['Social content','التواصل الاجتماعي'],
   who:['Automotive, education, sports, food and travel','سيارات، وتعليم، ورياضة، وأغذية، وسياحة'],
   p:['Everyday content for brands, in Arabic and English.','محتوى يومي للعلامات، بالعربية والإنجليزية.'],
-  img:Array.from({length:9},(_,i)=>Object.keys(POSTS).filter(k=>i<POSTS[k]).map(k=>`${k}-${i+1}`)).flat()}
+  img:['gac-p1','aac-1','gac-p2','aac-3','gac-p3','aac-2'].concat(Array.from({length:9},(_,i)=>Object.keys(POSTS).filter(k=>i<POSTS[k]).map(k=>`${k}-${i+1}`)).flat())}
 ];
+/* pictures that are the cover of a video in film/ */
+const VID=['darin-film','darin-s1','darin-s2','gac-colours'];
 const LOGOS='bloom ahly mohre ineos aljomaih kingdom saudire enbd abudawood chevrolet gac nestle sport360 rsgt sage gmc riyadh rcmc makkiyoon darin ntdp cadillac olistic kapsarc'.split(' ');
 const LOGO_ALT='Bloom Schools,Al Ahly,UAE Ministry of Human Resources & Emiratisation,INEOS,Aljomaih Automotive,Kingdom University,Saudi Re,Emirates NBD,Abudawood Logistics,Chevrolet,GAC,Nestlé,Sport 360,Red Sea Gateway Terminal,SAGE,GMC,Riyadh Schools,Royal Commission for Makkah City and Holy Sites,Makkiyoon,Darin and Tarout Foundation,NTDP,Cadillac,Olistic,KAPSARC'.split(',');

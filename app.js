@@ -126,14 +126,21 @@ if(!still)gsap.from('.clients li img',{opacity:0,y:16,duration:.7,stagger:{each:
 
 /* project sheet and picture viewer */
 const sheet=$('#sheet'),view=$('#view'),big=$('#view>img');let group=[],at=0,now=0;
-function open(i){now=i;const p=PROJECTS[i],nx=PROJECTS[(i+1)%ALL],c=innerWidth<600?1:innerWidth<1100?2:3,k=i===ALL?(innerWidth<600?2:4):c;
- const cols=Array.from({length:k},()=>({h:0,a:[]}));p.img.forEach((n,j)=>{const m=cols.reduce((a,b)=>b.h<a.h-.01?b:a);m.a.push(j);m.h+=SIZES[n][1]/SIZES[n][0]});
- $('.in',sheet).innerHTML=`<h2 id="st">${p.n[L]}</h2><div class="lead"><b>${esc(p.who[L])}</b><p>${p.p[L]}</p></div><div class="cols">${cols.map(c=>`<div>${c.a.map(j=>`<button type="button" data-z="${j}"><img src="img/${p.img[j]}.webp" ${wh(p.img[j])} alt="${p.n[L]} ${j+1}" loading="lazy"></button>`).join('')}</div>`).join('')}</div><button type="button" class="next"><span>${t('Next: ','التالي: ')}${nx.n[L]}</span><span aria-hidden="true">${ar?'←':'→'}</span></button>`;
+const picsOf=p=>(p.sets?p.sets.flatMap(s=>s[1]):p.img).filter(n=>!VID.includes(n));
+const movie=(n,l)=>`<video controls playsinline preload="none" poster="img/${n}.webp" ${wh(n)} src="film/${n}.mp4" aria-label="${l}"></video>`;
+function wall(p,names){const pics=picsOf(p),W=innerWidth,tall=names.every(n=>SIZES[n][1]/SIZES[n][0]>1.5),most=p===PROJECTS[ALL]||tall?(W<600?2:4):W<600?1:W<1100?2:names.length===4?4:3,k=Math.min(most,names.length);
+ const cols=Array.from({length:k},()=>({h:0,a:[]}));names.forEach(n=>{const m=cols.reduce((a,b)=>b.h<a.h-.01?b:a);m.a.push(n);m.h+=SIZES[n][1]/SIZES[n][0]});
+ return`<div class="cols" style="max-width:${k/most*100}%">${cols.map(c=>`<div>${c.a.map(n=>VID.includes(n)?movie(n,p.n[L]):`<button type="button" data-z="${pics.indexOf(n)}"><img src="img/${n}.webp" ${wh(n)} alt="${p.n[L]} ${pics.indexOf(n)+1}" loading="lazy"></button>`).join('')}</div>`).join('')}</div>`}
+function open(i){now=i;const p=PROJECTS[i],nx=PROJECTS[(i+1)%ALL];
+ $('.in',sheet).innerHTML=`<h2 id="st">${p.n[L]}</h2><div class="lead"><b>${esc(p.who[L])}</b><p>${p.p[L]}</p></div>${p.film?`<div class="film">${movie(p.film,p.n[L])}</div>`:''}${p.sets?p.sets.map(s=>`<h3>${s[0][L]}</h3>${wall(p,s[1])}`).join(''):wall(p,p.img)}<button type="button" class="next"><span>${t('Next: ','التالي: ')}${nx.n[L]}</span><span aria-hidden="true">${ar?'←':'→'}</span></button>`;
  if(!sheet.open){sheet.showModal();lenis&&lenis.stop();root.style.overflow='hidden';if(!still)gsap.fromTo(sheet,{clipPath:'circle(0% at 50% 60%)'},{clipPath:'circle(120% at 50% 60%)',duration:.8,ease:'power3.inOut',clearProps:'clipPath'})}
  sheet.scrollTop=0;if(!still)gsap.from('#sheet h2,.lead,.cols',{y:50,opacity:0,duration:.7,stagger:.07,delay:.25,ease:'power3.out'})}
 sheet.addEventListener('wheel',e=>e.stopPropagation(),{passive:true});
-sheet.onclick=e=>{const z=e.target.closest('[data-z]');if(z)zoom(PROJECTS[now].img,+z.dataset.z);else if(e.target.closest('.next'))open((now+1)%ALL);else if(e.target.closest('.x'))sheet.close()};
-const free=()=>{if(!sheet.open&&!view.open){root.style.overflow='';lenis&&lenis.start()}};sheet.onclose=free;view.onclose=free;
+sheet.onclick=e=>{const z=e.target.closest('[data-z]');if(z)zoom(picsOf(PROJECTS[now]),+z.dataset.z);else if(e.target.closest('.next'))open((now+1)%ALL);else if(e.target.closest('.x'))sheet.close()};
+const free=()=>{if(!sheet.open&&!view.open){root.style.overflow='';lenis&&lenis.start()}};sheet.onclose=()=>{$$('video',sheet).forEach(v=>v.pause());free()};
+/* one video at a time */
+sheet.addEventListener('play',e=>$$('video',sheet).forEach(v=>v!==e.target&&v.pause()),true);
+view.onclose=free;
 const put=i=>{at=(i+group.length)%group.length;const n=group[at];big.width=SIZES[n][0];big.height=SIZES[n][1];big.src=`img/${n}.webp`;big.alt=`${at+1} / ${group.length}`};
 function zoom(g,i){group=g;put(i);view.showModal();lenis&&lenis.stop();root.style.overflow='hidden'}
 $('.pv').onclick=()=>put(at-1);$('.nx').onclick=()=>put(at+1);view.onclick=e=>{if(e.target===view||e.target.closest('.x'))view.close()};
